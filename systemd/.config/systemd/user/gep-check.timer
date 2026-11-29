@@ -2,7 +2,7 @@
 Description=Daily GE-Proton release check
 
 [Timer]
-OnCalendar=daily
+OnCalendar=*-*-* 12:00:00
 Persistent=true
 RandomizedDelaySec=1h
 

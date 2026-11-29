@@ -58,3 +58,4 @@ dist
 build
 # For Rust #
 target
+**/.claude/settings.local.json

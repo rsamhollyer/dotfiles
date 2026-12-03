@@ -93,7 +93,7 @@ hyper + shift + {1-5}
 
 # MOVE TO NEXT DESKTOP
 hyper + {Left,Right}
-    bspc node -d {prev,next}.local;
+    bspc node -d {prev,next}.local --follow
 
 # MANULLY TILE
 ctrl + hyper + {a,s,z,w}

@@ -10,9 +10,22 @@ return {
       vim.lsp.config("lua_ls", {
         settings = { Lua = { diagnostics = { globals = { "vim" } } } },
       })
+      -- Vue: vtsls (replaces ts_ls) hosts the Vue TS plugin; vue_ls handles templates/styles
+      vim.lsp.config("vtsls", {
+        filetypes = { "javascript", "javascriptreact", "typescript",
+          "typescriptreact", "vue" },
+        settings = { vtsls = { tsserver = { globalPlugins = { {
+          name = "@vue/typescript-plugin",
+          location = vim.fn.expand(
+            "$MASON/packages/vue-language-server/node_modules/@vue/language-server"),
+          languages = { "vue" },
+          configNamespace = "typescript",
+        } } } } },
+      })
       require("mason-lspconfig").setup({
-        ensure_installed = { "lua_ls", "ts_ls", "eslint", "gopls",
+        ensure_installed = { "lua_ls", "vtsls", "vue_ls", "eslint", "gopls",
           "kotlin_language_server", "jsonls", "graphql" },
+        automatic_enable = { exclude = { "ts_ls" } }, -- would duplicate vtsls
       })
     end },
 

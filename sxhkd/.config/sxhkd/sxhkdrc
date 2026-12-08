@@ -72,6 +72,10 @@ hyper + {Return,KP_Enter}
 hyper + semicolon
     ~/.local/bin/bspwm_scpad_btop &
 
+## HERDR (agents)
+hyper + y
+    ~/.local/bin/bspwm_scpad_herdr &
+
 # LEFT MONITOR
 # super + {_,shift + }{1-5}
 #     bspc {desktop -f,node -d} {1-5} --follow

@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# herdr scratchpad (same /tmp marker pattern as bspwm_scpad_btop). Size/position: bspwmrc rule.
+# Hiding the window only hides the herdr client; agents keep running in the herdr server.
+
+winclass=$(xdotool search --class bspwm_scpad_herdr)
+
+if [ -z "$winclass" ]; then
+    rm -f /tmp/bspwm_scpad_herdr
+    # Absolute path: sxhkd's PATH has no ~/.local/bin.
+    # CLAUDE_CONFIG_DIR only takes effect if this launch starts the herdr server (panes inherit the server's env).
+    CLAUDE_CONFIG_DIR="$HOME/.claude-work" alacritty --class bspwm_scpad_herdr,bspwm_scpad_herdr -t bspwm_scpad_herdr -e "$HOME/.local/bin/herdr" &
+else
+    if [ ! -f /tmp/bspwm_scpad_herdr ]; then
+        touch /tmp/bspwm_scpad_herdr && xdo hide "$winclass"
+    elif [ -f /tmp/bspwm_scpad_herdr ]; then
+        rm /tmp/bspwm_scpad_herdr && xdo show "$winclass"
+    fi
+fi
